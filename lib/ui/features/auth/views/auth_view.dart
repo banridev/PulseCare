@@ -55,7 +55,7 @@ class _AuthViewState extends State<AuthView> {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'Bem-Estar ao Seu Ritmo • Android',
+                        'Bem-Estar ao Seu Ritmo',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: AppTheme.mutedInk),
                       ),

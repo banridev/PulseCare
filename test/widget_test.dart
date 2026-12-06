@@ -154,7 +154,7 @@ void main() {
       await tester.tap(submitBtn);
       await tester.pumpAndSettle();
 
-      expect(find.text('Check-in salvo com sucesso!'), findsOneWidget);
+      expect(find.text('Check-in registrado!'), findsOneWidget);
 
       // 2. Simulate Burnout button switches header pill to Alerta de Exaustão
       await tester.tap(find.text('Simular Exaustão'));

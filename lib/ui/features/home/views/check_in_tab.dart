@@ -56,6 +56,15 @@ class _CheckInTabState extends State<CheckInTab> {
     if (!mounted) return;
     if (ok) {
       _noteController.clear();
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text('Check-in registrado!'),
+            behavior: SnackBarBehavior.floating,
+            duration: Duration(seconds: 3),
+          ),
+        );
     }
   }
 
@@ -348,42 +357,6 @@ class _CheckInTabState extends State<CheckInTab> {
                     ),
             ),
           ),
-
-          if (vm.feedbackTitle != null) ...[
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: AppTheme.primarySoft,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppTheme.primaryBorder),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    vm.feedbackTitle!,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: AppTheme.primaryDeep,
-                    ),
-                  ),
-                  if (vm.feedbackMessage != null) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      vm.feedbackMessage!,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        height: 1.4,
-                        color: AppTheme.ink,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ],
         ],
       ),
     );
